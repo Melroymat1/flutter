@@ -91,18 +91,15 @@ class _LoginPageState extends State<LoginPage> {
                   ),
                   const SizedBox(height: 10),
                   Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    mainAxisAlignment: MainAxisAlignment.start,
                     children: [
-                      Row(
-                        children: [
-                          Checkbox(
-                            value: remember,
-                            onChanged: (v) =>
-                                setState(() => remember = v!),
-                          ),
-                          const Text("Remember Me"),
-                        ],
+                      Checkbox(
+                        value: remember,
+                        onChanged: (v) =>
+                            setState(() => remember = v!),
                       ),
+                      const Text("Remember Me"),
+                      Spacer(),
                       TextButton(
                         onPressed: () {},
                         child: const Text("Forgot Password"),

@@ -1,10 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:pro_6/product_card.dart';
+import 'product_card.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'login_page.dart';
-import 'label_value_text.dart';
 
-class HomePage extends StatelessWidget {
-  const HomePage({super.key});
+class HomePage extends StatefulWidget {
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+
+  List<ProductCard> productCard=[ProductCard(image: "images/rice.jpg",title: "India Gate",price: 100,),ProductCard(image: "images/image1.png",title: "India Gate1",price: 200,)];
 
   void showLogoutDialog(BuildContext context) {
     showDialog(
@@ -40,7 +47,8 @@ class HomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("You are in Home page"),
+        centerTitle: true,
+        title: TextWidget(text: "Welcom to our Store",fontSize: 15,fontWeight:FontWeight.bold,),
         actions: [
           IconButton(
             icon: const Icon(Icons.logout),
@@ -49,46 +57,45 @@ class HomePage extends StatelessWidget {
         ],
       ),
 
-      body: Center(
-        child: SizedBox(
-          width: 500,
-          child: Card(
-            child: Padding(
-              padding: const EdgeInsets.all(20),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
+      body:ListView.builder(
+        itemCount: productCard.length,
+       itemBuilder: (BuildContext context, int index) {  
+        return
+ProductCard(image: productCard[index].image, title: productCard[index].title, price:productCard[index].price);
+       },
+      )
+      
+      //  ListView(
+      //   padding: const EdgeInsets.all(12),
+      //   children: [
+      //     ProductCard(image: "images/rice.jpg", title: "India Gate", price: 699),
+      //     ProductCard(image: "images/image1.png", title: "Sugar.fit Atta (5 kg)", price: 357),
+      //     ProductCard(image: "images/image2.png", title: "Fortune Chakki Fresh Atta", price: 53),
+      //     ProductCard(image: "images/image3.png", title: "Cooked Rajma", price: 53),
+      //     ProductCard(image: "images/image4.png", title: "Orid Dhall", price: 75),
+      //     ProductCard(image: "images/image5.png", title: "Daawat Pulav", price: 100),
+      //     ProductCard(image: "images/image6.png", title: "Basmati Rice", price: 85),
+      //     ProductCard(image: "images/image7.png", title: "NOH Chinese Fried Rice", price: 54),
+      //   ],
+      // ),
+    );
+  }
+}
 
-                  const CircleAvatar(
-                    radius: 60,
-                    backgroundImage: AssetImage("assets/profile.jpg"),
-                  ),
+class TextWidget extends StatelessWidget {
+  final String text;
+  final double fontSize;
+  final FontWeight? fontWeight;
+  const TextWidget({
+    super.key, required this.text,required this.fontSize, this.fontWeight
+    
+  });
 
-                  const SizedBox(height: 20),
-
-                
-                  const LabelValueText(
-                    label: "Name   ",
-                    value: "Monster",
-                  ),
-                  const SizedBox(height: 10),
-
-                
-                  const LabelValueText(
-                    label: "Profession",
-                    value: "Programmer",
-                  ),
-
-
-
-                 const SizedBox(height: 10),
-                  const LabelValueText(label: "Hobbies  ", value: "Badminton"),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
+  @override
+  Widget build(BuildContext context) {
+    return  Text(
+      text,
+      style: TextStyle(fontWeight:fontWeight ?? FontWeight.normal,fontSize:fontSize ),
     );
   }
 }
